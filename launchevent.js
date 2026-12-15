@@ -126,7 +126,7 @@ var B53SIG_DATA = {
   },
   "personen": {
     "fran@ballers53.com": {
-      "name": "Fran Lahora",
+      "name": "Francisco Lahora",
       "titel": "CEO & Mitgründer",
       "mobil": "+49 171 1010596"
     },
@@ -274,7 +274,7 @@ var B53Sig = (function () {
 
   function nameBlock(p, c, titleColor) {
     var h = '<tr><td style="' + FONT + 'font-size:16px;line-height:21px;font-weight:bold;color:' + INK + ';padding:0;">' + esc(p.name) + '</td></tr>';
-    if (p.titel) h += '<tr><td style="' + FONT + 'font-size:12px;line-height:17px;font-weight:normal;color:' + (titleColor || c.M.farbe) + ';padding:2px 0 0;">' + esc(p.titel) + '</td></tr>';
+    if (p.titel) h += '<tr><td style="' + FONT + 'font-size:12px;line-height:17px;font-weight:bold;color:' + (titleColor || c.M.farbe) + ';padding:2px 0 0;">' + esc(p.titel) + '</td></tr>';
     var rows = '';
     if (p.mobil) rows += row(c.L.mobil, p.mobil, tel(p.mobil));
     if (p.telefon) rows += row(c.L.telefon, p.telefon, tel(p.telefon));
