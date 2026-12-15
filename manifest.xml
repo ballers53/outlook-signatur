@@ -5,7 +5,7 @@
            xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
            xsi:type="MailApp">
   <Id>899f37fd-c643-4c3f-a009-3ca09fa9b51a</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.1.0</Version>
   <ProviderName>BALLERS53 GmbH</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="BALLERS53 Signatur"/>
@@ -41,7 +41,7 @@
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
     <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
       <Requirements>
-        <bt:Sets DefaultMinVersion="1.10">
+        <bt:Sets DefaultMinVersion="1.13">
           <bt:Set Name="Mailbox"/>
         </bt:Sets>
       </Requirements>
@@ -55,6 +55,8 @@
           </Runtimes>
 
           <DesktopFormFactor>
+            <!-- Auch in geteilten Postfächern (z. B. hello@ in eigenem Tab) aktiv -->
+            <SupportsSharedFolders>true</SupportsSharedFolders>
             <FunctionFile resid="Commands.Url"/>
             <!-- Knopf im Verfassen-Fenster: Signatur von Hand neu einfügen -->
             <ExtensionPoint xsi:type="MessageComposeCommandSurface">
