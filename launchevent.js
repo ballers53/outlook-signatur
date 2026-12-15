@@ -34,53 +34,56 @@ var B53SIG_DATA = {
       "telefon": "Telefon",
       "email": "E-Mail",
       "geschaeftsfuehrer": "Geschäftsführer",
-      "register": "Amtsgericht Bonn · HRB 30717",
+      "register": "Sitz: Bonn · Handelsregister: Amtsgericht Bonn, HRB 30717",
       "land": "",
       "banner": {
-        "bild": "banner.png",
+        "bild": "banner-bc27-dome-de.jpg",
         "zeile": "Jugendturnier U12–U18 · Barcelona",
         "datum": "20. bis 26. März 2027",
         "knopf": "Infos für euer Team →",
         "alt": "LIGHT UP THE COURT. · BALLERS CUP 2027 · 20. bis 26. März 2027 in Barcelona · Infos für euer Team"
-      }
+      },
+      "unionsmarke": "BALLERS53® ist eine eingetragene Unionsmarke der BALLERS53 GmbH."
     },
     "es": {
       "mobil": "Móvil",
       "telefon": "Teléfono",
       "email": "Correo",
-      "geschaeftsfuehrer": "Dirección general",
-      "register": "Registro mercantil: Amtsgericht Bonn · HRB 30717",
+      "geschaeftsfuehrer": "Gerentes",
+      "register": "Domicilio social: Bonn · Registro Mercantil: Amtsgericht Bonn, HRB 30717",
       "land": "Alemania",
       "banner": {
-        "bild": "banner-es.png",
-        "zeile": "Torneo juvenil U12–U18 · Barcelona",
-        "datum": "del 20 al 26 de marzo de 2027",
+        "bild": "banner-bc27-dome-es.jpg",
+        "zeile": "Torneo de base U12–U18 · Barcelona",
+        "datum": "del 20 al 26 de marzo",
         "knopf": "Info para vuestro equipo →",
         "alt": "LIGHT UP THE COURT. · BALLERS CUP 2027 · del 20 al 26 de marzo de 2027 en Barcelona · Info para vuestro equipo"
-      }
+      },
+      "unionsmarke": "BALLERS53® es una marca de la Unión Europea registrada a nombre de BALLERS53 GmbH."
     },
     "en": {
       "mobil": "Mobile",
       "telefon": "Phone",
       "email": "Email",
       "geschaeftsfuehrer": "Managing Directors",
-      "register": "Commercial register: Amtsgericht Bonn · HRB 30717",
+      "register": "Registered office: Bonn · Commercial register: Amtsgericht Bonn, HRB 30717",
       "land": "Germany",
       "banner": {
-        "bild": "banner-en.png",
-        "zeile": "Youth tournament U12–U18 · Barcelona",
+        "bild": "banner-bc27-dome-en.jpg",
+        "zeile": "U12–U18 youth tournament · Barcelona",
         "datum": "20 to 26 March 2027",
         "knopf": "Info for your team →",
         "alt": "LIGHT UP THE COURT. · BALLERS CUP 2027 · 20 to 26 March 2027 in Barcelona · Info for your team"
-      }
+      },
+      "unionsmarke": "BALLERS53® is a registered EU trade mark of BALLERS53 GmbH."
     }
   },
   "marken": {
     "ballers53": {
       "logo": "logo.png",
-      "logo_breite": 200,
+      "logo_breite": 212,
       "logo_hoehe": 20,
-      "logo_alt": "BALLERS53",
+      "logo_alt": "BALLERS53®",
       "farbe": "#0F4837",
       "linie": "#C9A84C",
       "web": "ballers53.com",
@@ -99,8 +102,8 @@ var B53SIG_DATA = {
     },
     "padel53": {
       "logo": "logo-padel53.png",
-      "logo_breite": 200,
-      "logo_hoehe": 31,
+      "logo_breite": 168,
+      "logo_hoehe": 26,
       "logo_alt": "PADEL53",
       "farbe": "#1B48D1",
       "linie": "#C9A84C",
@@ -117,7 +120,8 @@ var B53SIG_DATA = {
         "en": {
           "markenhinweis": "PADEL53 is a brand of BALLERS53 GmbH"
         }
-      }
+      },
+      "unionsmarke": false
     }
   },
   "personen": {
@@ -163,12 +167,12 @@ var B53SIG_DATA = {
     },
     "felix@ballers53.com": {
       "name": "Felix Stenzenberger",
-      "titel": "Werkstudent · Assistenz GF",
+      "titel": "Werkstudent · Assistenz der Geschäftsführung",
       "telefon": "+49 228 97168653"
     },
     "alberto@ballers53.com": {
       "name": "Alberto Peña Gómez",
-      "titel": "Ventas y Asesoramiento a Clubes",
+      "titel": "Ventas y asesoramiento a clubes",
       "telefon": "+49 228 97168653",
       "sprache": "es"
     },
@@ -250,24 +254,27 @@ var B53Sig = (function () {
     return true;
   }
 
-  var FONT = 'font-family:Arial,Helvetica,sans-serif;';
-  var GOLD = '#C9A84C', INK = '#1A1A1A', GREY = '#8A8A85', VIO = '#5B32D6';
+  // mso-line-height-rule: Outlook für Windows (Word-Engine) hält sonst die Zeilenhöhen nicht
+  var FONT = 'font-family:Arial,Helvetica,sans-serif;mso-line-height-rule:exactly;';
+  // GREY #6B6B66 auf Weiß ≈ 5,3:1 (WCAG AA), vorher #8A8A85 ≈ 3,5:1
+  var GOLD = '#C9A84C', INK = '#1A1A1A', GREY = '#6B6B66', VIO = '#5B32D6';
+  var W = 440; // Gesamtbreite; auf schmalen Bildschirmen schrumpfen Banner und Linie mit
 
   function row(label, value, href) {
     return '<tr>' +
-      '<td style="' + FONT + 'font-size:12px;line-height:18px;color:' + GREY + ';padding:0 14px 0 0;white-space:nowrap;">' + esc(label) + '</td>' +
-      '<td style="' + FONT + 'font-size:12px;line-height:18px;color:' + INK + ';padding:0;white-space:nowrap;">' +
+      '<td style="' + FONT + 'font-size:12px;line-height:20px;color:' + GREY + ';padding:0 14px 0 0;white-space:nowrap;">' + esc(label) + '</td>' +
+      '<td style="' + FONT + 'font-size:12px;line-height:20px;color:' + INK + ';padding:0;white-space:nowrap;">' +
         '<a href="' + esc(href) + '" style="color:' + INK + ';text-decoration:none;">' + esc(value) + '</a></td>' +
       '</tr>';
   }
 
-  function tbl(inner, extra) {
-    return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;' + (extra || '') + '">' + inner + '</table>';
+  function tbl(inner, extra, attrs) {
+    return '<table cellpadding="0" cellspacing="0" border="0" role="presentation"' + (attrs || '') + ' style="border-collapse:collapse;' + (extra || '') + '">' + inner + '</table>';
   }
 
   function nameBlock(p, c, titleColor) {
-    var h = '<tr><td style="' + FONT + 'font-size:15px;line-height:20px;font-weight:bold;color:' + INK + ';padding:0;">' + esc(p.name) + '</td></tr>';
-    if (p.titel) h += '<tr><td style="' + FONT + 'font-size:12px;line-height:17px;font-weight:bold;color:' + (titleColor || c.M.farbe) + ';padding:1px 0 0;">' + esc(p.titel) + '</td></tr>';
+    var h = '<tr><td style="' + FONT + 'font-size:16px;line-height:21px;font-weight:bold;color:' + INK + ';padding:0;">' + esc(p.name) + '</td></tr>';
+    if (p.titel) h += '<tr><td style="' + FONT + 'font-size:12px;line-height:17px;font-weight:normal;color:' + (titleColor || c.M.farbe) + ';padding:2px 0 0;">' + esc(p.titel) + '</td></tr>';
     var rows = '';
     if (p.mobil) rows += row(c.L.mobil, p.mobil, tel(p.mobil));
     if (p.telefon) rows += row(c.L.telefon, p.telefon, tel(p.telefon));
@@ -278,49 +285,70 @@ var B53Sig = (function () {
 
   function logo(c, padTop) {
     var M = c.M;
+    // Alt-Text so gestaltet, dass er bei blockierten Bildern wie die Wortmarke wirkt
     return '<tr><td style="padding:' + padTop + 'px 0 0;">' +
       '<a href="' + esc(withUtm(M.web_url, 'logo')) + '" style="text-decoration:none;">' +
       '<img src="' + esc(D.base_url + '/assets/' + M.logo) + '" width="' + M.logo_breite + '" height="' + M.logo_hoehe + '" alt="' + esc(M.logo_alt) + '" ' +
-      'style="display:block;width:' + M.logo_breite + 'px;height:' + M.logo_hoehe + 'px;border:0;outline:none;"></a></td></tr>';
+      'style="display:block;width:' + M.logo_breite + 'px;height:' + M.logo_hoehe + 'px;border:0;outline:none;' +
+      'font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:' + M.logo_hoehe + 'px;font-weight:bold;letter-spacing:3px;color:' + M.farbe + ';"></a></td></tr>';
   }
 
   function banner(p, c, variant, today) {
     if (!bannerActive(variant, today, p)) return '';
     var bn = D.banner, B = c.L.banner;
+    // width/height als Attribut für Outlook; im Style 100 % mit max-width, damit Handys nicht die ganze Mail verkleinern
     return '<tr><td style="padding:16px 0 0;">' +
       '<a href="' + esc(withUtm(c.M.web_url, 'banner')) + '" style="text-decoration:none;">' +
       '<img src="' + esc(D.base_url + '/assets/' + B.bild) + '" width="' + bn.breite + '" height="' + bn.hoehe + '" alt="' + esc(B.alt) + '" ' +
-      'style="display:block;width:' + bn.breite + 'px;height:' + bn.hoehe + 'px;border:0;outline:none;border-radius:12px;"></a></td></tr>';
+      'style="display:block;width:100%;max-width:' + bn.breite + 'px;height:auto;border:0;outline:none;' +
+      'font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#0F4837;"></a></td></tr>';
   }
 
   function line(kind, c) {
     if (kind === 'holo') {
-      return '<tr><td style="padding:16px 0 0;"><img src="' + esc(D.base_url + '/assets/holo-linie.png') + '" width="440" height="2" alt="" ' +
-        'style="display:block;width:440px;height:2px;border:0;"></td></tr>';
+      return '<tr><td style="padding:18px 0 0;"><img src="' + esc(D.base_url + '/assets/holo-linie.png') + '" width="' + W + '" height="2" alt="" ' +
+        'style="display:block;width:100%;max-width:' + W + 'px;height:2px;border:0;"></td></tr>';
     }
-    return '<tr><td style="padding:16px 0 0;">' + tbl('<tr><td style="border-top:1px solid ' + (c.M.linie || GOLD) + ';font-size:1px;line-height:1px;height:1px;">&nbsp;</td></tr>', 'width:440px;') + '</td></tr>';
+    return '<tr><td style="padding:18px 0 0;">' +
+      tbl('<tr><td style="border-top:1px solid ' + (c.M.linie || GOLD) + ';font-size:1px;line-height:1px;height:1px;mso-line-height-rule:exactly;">&nbsp;</td></tr>',
+          'width:100%;max-width:' + W + 'px;', ' width="' + W + '"') + '</td></tr>';
   }
 
-  /* Pflichtangaben (§ 35a GmbHG, § 37a HGB) – in jeder Variante und Sprache */
+  /* Pflichtangaben nach § 35a GmbHG – in jeder Variante und Sprache.
+     4 Zeilen: Firma · Anschrift · Website / Geschäftsführer / Sitz + Register / Unionsmarke */
   function footer(c) {
     var F = D.firma, L = c.L, M = c.M;
-    var small = FONT + 'font-size:10px;line-height:15px;color:' + GREY + ';padding:0;';
+    var small = FONT + 'font-size:11px;line-height:16px;color:' + GREY + ';padding:0;';
     var a = 'color:' + GREY + ';text-decoration:none;';
-    var first = (M.markenhinweis ? esc(M.markenhinweis) : esc(F.name)) + ' · ' + esc(F.strasse) + ' · ' + esc(F.ort) + (L.land ? ' · ' + esc(L.land) : '');
-    var email = M.email || F.email;
-    return '<tr><td style="' + small + 'padding-top:8px;">' + first + '</td></tr>' +
-      '<tr><td style="' + small + '">' +
-        '<a href="mailto:' + esc(email) + '" style="' + a + '">' + esc(email) + '</a> · ' +
-        '<a href="' + esc(tel(F.telefon)) + '" style="' + a + '">' + esc(F.telefon) + '</a> · ' +
-        '<a href="' + esc(withUtm(M.web_url, 'footer')) + '" style="' + a + '">' + esc(M.web) + '</a></td></tr>' +
+    var adresse = esc(F.strasse) + ' · ' + esc(F.ort) + (L.land ? ' · ' + esc(L.land) : '');
+    // Adresse selbst verlinken, sonst färben iOS und Gmail sie automatisch blau
+    var maps = 'https://maps.google.com/?q=' + encodeURIComponent(F.strasse + ', ' + F.ort);
+    var first = (M.markenhinweis ? esc(M.markenhinweis) : esc(F.name)) + ' · ' +
+      '<a href="' + esc(maps) + '" style="' + a + '">' + adresse + '</a> · ' +
+      '<a href="' + esc(withUtm(M.web_url, 'footer')) + '" style="' + a + '">' + esc(M.web) + '</a>';
+    return '<tr><td style="' + small + 'padding-top:10px;">' + first + '</td></tr>' +
       '<tr><td style="' + small + '">' + esc(L.geschaeftsfuehrer) + ': ' + esc(F.geschaeftsfuehrer) + '</td></tr>' +
-      '<tr><td style="' + small + '">' + esc(L.register) + '</td></tr>';
+      '<tr><td style="' + small + '">' + esc(L.register) + '</td></tr>' +
+      (L.unionsmarke && M.unionsmarke !== false ? '<tr><td style="' + small + '">' + esc(L.unionsmarke) + '</td></tr>' : '');
+  }
+
+  /* Nur-Text-Fassung für Mails im Textformat (setSignatureAsync mit Html scheitert dort) */
+  function renderText(p, variant) {
+    var c = ctx(p), F = D.firma, L = c.L, M = c.M, out = ['', '--', p.name];
+    if (p.titel) out.push(p.titel);
+    if (p.mobil) out.push(L.mobil + ': ' + p.mobil);
+    if (p.telefon) out.push(L.telefon + ': ' + p.telefon);
+    if (p.email) out.push(L.email + ': ' + p.email);
+    out.push('', (M.markenhinweis || F.name) + ' · ' + F.strasse + ' · ' + F.ort + (L.land ? ' · ' + L.land : '') + ' · ' + M.web);
+    out.push(L.geschaeftsfuehrer + ': ' + F.geschaeftsfuehrer, L.register);
+    if (L.unionsmarke && M.unionsmarke !== false) out.push(L.unionsmarke);
+    return out.join('\n');
   }
 
   var LAYOUTS = {
     // A · Klassisch: alles untereinander, Linie in Markenfarbe
     A: function (p, c, variant, today) {
-      return nameBlock(p, c) + logo(c, 14) + banner(p, c, variant, today) + line('gold', c) + footer(c);
+      return nameBlock(p, c) + logo(c, 18) + banner(p, c, variant, today) + line('gold', c) + footer(c);
     },
     // B · Zweispaltig: Kontakt links, Trennlinie, Logo + Claim rechts
     B: function (p, c, variant, today) {
@@ -335,7 +363,7 @@ var B53Sig = (function () {
     },
     // C · Neon-Akzent: wie A, Titel in Violett, Holo-Linie wie auf der Dome-Seite
     C: function (p, c, variant, today) {
-      return nameBlock(p, c, VIO) + logo(c, 14) + banner(p, c, variant, today) + line('holo', c) + footer(c);
+      return nameBlock(p, c, VIO) + logo(c, 18) + banner(p, c, variant, today) + line('holo', c) + footer(c);
     }
   };
 
@@ -345,7 +373,7 @@ var B53Sig = (function () {
     return '<div style="margin:0;padding:0;"><br></div>' + tbl(fn(p, ctx(p), variant, today), FONT);
   }
 
-  return { render: render, person: person, bannerActive: bannerActive, layouts: ['A', 'B', 'C'], data: D };
+  return { render: render, renderText: renderText, person: person, bannerActive: bannerActive, layouts: ['A', 'B', 'C'], data: D };
 })();
 
 /* ---------- Outlook-Anbindung ---------- */
@@ -362,8 +390,8 @@ function b53Notify(item, text) {
   } catch (e) { /* nichts */ }
 }
 
-function b53Insert(event) {
-  var finished = false, item = null;
+function b53Insert(event, manual) {
+  var finished = false, item = null, timedOut = false;
   function done(err) {
     if (finished) return;
     finished = true;
@@ -371,24 +399,36 @@ function b53Insert(event) {
     try { event.completed(); } catch (e) { /* nichts */ }
   }
   // Sicherung: Outlook darf nie hängen bleiben
-  if (typeof setTimeout === 'function') { setTimeout(function () { done('Zeitüberschreitung'); }, 10000); }
+  if (typeof setTimeout === 'function') {
+    setTimeout(function () { if (!finished) { timedOut = true; done('Zeitüberschreitung'); } }, 10000);
+  }
 
   try {
     var mb = Office.context.mailbox;
     item = mb.item;
     var profile = mb.userProfile || {};
+    var platform = Office.context.platform;
+    var mobile = Office.PlatformType && (platform === Office.PlatformType.Android || platform === Office.PlatformType.iOS);
 
-    var apply = function (fromAddr, fromName, composeType) {
+    var apply = function (fromAddr, fromName, composeType, bodyType, subject) {
       try {
         var variant = (composeType === 'reply' || composeType === 'forward') ? 'antwort' : 'neu';
+        // Knopf in einem wieder geöffneten Antwort-Entwurf: Outlook meldet dort „newMail“
+        if (manual && variant === 'neu' && /^\s*(AW|RE|WG|FW|FWD|RV|RES|R|TR|VS)\s*:/i.test(subject || '')) variant = 'antwort';
         var addr = fromAddr || profile.emailAddress;
         var name = (addr && addr.toLowerCase() === String(profile.emailAddress || '').toLowerCase())
           ? profile.displayName : (fromName || profile.displayName);
-        var html = B53Sig.render(B53Sig.person(addr, name), variant, new Date());
-        item.body.setSignatureAsync(html, { coercionType: Office.CoercionType.Html }, function (r) {
+        var person = B53Sig.person(addr, name);
+        var isText = bodyType === 'text' || bodyType === Office.CoercionType.Text;
+        var sig = isText ? B53Sig.renderText(person, variant) : B53Sig.render(person, variant, new Date());
+        var coercion = isText ? Office.CoercionType.Text : Office.CoercionType.Html;
+        item.body.setSignatureAsync(sig, { coercionType: coercion }, function (r) {
           if (r && r.status === 'failed') { done('Signatur nicht gesetzt (' + (r.error && r.error.message) + ')'); return; }
-          // Outlooks eigene Signatur abschalten, sonst stehen zwei untereinander
-          if (item.disableClientSignatureAsync) {
+          // Kam die Signatur nach der Zeitüberschreitung doch noch an: Hinweis wieder entfernen
+          if (timedOut && item.notificationMessages) { try { item.notificationMessages.removeAsync('b53sig', function () {}); } catch (e) { /* nichts */ } }
+          // Outlooks eigene Signatur abschalten, sonst stehen zwei untereinander.
+          // Nicht auf Android/iOS: dort löscht der Aufruf die auf dem Gerät gespeicherte Signatur.
+          if (item.disableClientSignatureAsync && !mobile) {
             item.disableClientSignatureAsync(function () { done(); });
           } else {
             done();
@@ -397,23 +437,32 @@ function b53Insert(event) {
       } catch (e) { done(e && e.message ? e.message : String(e)); }
     };
 
-    var withComposeType = function (fromAddr, fromName) {
-      if (item.getComposeTypeAsync) {
-        item.getComposeTypeAsync(function (r) {
-          apply(fromAddr, fromName, r && r.status === 'succeeded' && r.value ? r.value.composeType : 'newMail');
-        });
-      } else {
-        apply(fromAddr, fromName, 'newMail');
-      }
-    };
+    // Absender, Art der Mail (+ Format) und ggf. Betreff parallel abfragen
+    var pending = manual ? 3 : 2, fromAddr = null, fromName = null, composeType = 'newMail', bodyType = 'html', subject = '';
+    var ready = function () { if (--pending === 0) apply(fromAddr, fromName, composeType, bodyType, subject); };
 
     if (item.from && item.from.getAsync) {
       item.from.getAsync(function (r) {
         var v = r && r.status === 'succeeded' ? r.value : null;
-        withComposeType(v && v.emailAddress, v && v.displayName);
+        if (v) { fromAddr = v.emailAddress; fromName = v.displayName; }
+        ready();
       });
-    } else {
-      withComposeType(null, null);
+    } else { ready(); }
+
+    if (item.getComposeTypeAsync) {
+      item.getComposeTypeAsync(function (r) {
+        if (r && r.status === 'succeeded' && r.value) {
+          composeType = r.value.composeType;
+          if (r.value.coercionType) bodyType = r.value.coercionType;
+        }
+        ready();
+      });
+    } else { ready(); }
+
+    if (manual) {
+      if (item.subject && item.subject.getAsync) {
+        item.subject.getAsync(function (r) { if (r && r.status === 'succeeded') subject = r.value; ready(); });
+      } else { ready(); }
     }
   } catch (e) {
     done(e && e.message ? e.message : String(e));
@@ -422,7 +471,7 @@ function b53Insert(event) {
 
 function onNewMessageComposeHandler(event) { b53Insert(event); }
 function onMessageFromChangedHandler(event) { b53Insert(event); }
-function insertSignature(event) { b53Insert(event); }
+function insertSignature(event) { b53Insert(event, true); }
 
 if (typeof Office !== 'undefined') {
   // Wie in Microsofts Vorlagen: Office.js in der Funktionsdatei fertig initialisieren
