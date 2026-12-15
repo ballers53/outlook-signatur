@@ -95,7 +95,9 @@ var B53Sig = (function () {
   function person(email, displayName) {
     var key = String(email || '').toLowerCase().trim();
     var p = D.personen[key];
-    var out = { email: key, name: displayName || key, titel: '', mobil: '', telefon: '' };
+    // Anzeigenamen in Microsoft 365 heißen „Vorname Nachname | BALLERS53“ → Zusatz weg
+    var clean = String(displayName || '').replace(/\s*[|·–-]\s*BALLERS53\s*$/i, '').trim();
+    var out = { email: key, name: clean || key, titel: '', mobil: '', telefon: '' };
     if (p) { for (var k in p) { if (p.hasOwnProperty(k)) out[k] = p[k]; } }
     return out;
   }
