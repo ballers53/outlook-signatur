@@ -350,44 +350,73 @@ var B53Sig = (function () {
 
 /* ---------- Outlook-Anbindung ---------- */
 
-function b53Done(event) { try { event.completed(); } catch (e) { /* nichts */ } }
+/* Fehler sichtbar machen: kleine Info-Leiste in der Mail (statt stillem Hängen) */
+function b53Notify(item, text) {
+  try {
+    if (item && item.notificationMessages) {
+      item.notificationMessages.replaceAsync('b53sig', {
+        type: Office.MailboxEnums.ItemNotificationMessageType.InformationalMessage,
+        message: String(text).slice(0, 150), icon: 'Icon.16x16', persistent: false
+      }, function () {});
+    }
+  } catch (e) { /* nichts */ }
+}
 
 function b53Insert(event) {
-  var mb = Office.context.mailbox, item = mb.item;
-  var profile = mb.userProfile || {};
-
-  function apply(fromAddr, fromName, composeType) {
-    var variant = (composeType === 'reply' || composeType === 'forward') ? 'antwort' : 'neu';
-    var addr = fromAddr || profile.emailAddress;
-    var name = (addr && addr.toLowerCase() === String(profile.emailAddress || '').toLowerCase())
-      ? profile.displayName : (fromName || profile.displayName);
-    var html = B53Sig.render(B53Sig.person(addr, name), variant, new Date());
-    // Outlooks eigene Signatur abschalten, sonst stehen zwei untereinander
-    if (item.disableClientSignatureAsync) { item.disableClientSignatureAsync(function () {}); }
-    item.body.setSignatureAsync(html, { coercionType: Office.CoercionType.Html }, function () { b53Done(event); });
+  var finished = false, item = null;
+  function done(err) {
+    if (finished) return;
+    finished = true;
+    if (err) b53Notify(item, 'BALLERS53 Signatur: ' + err);
+    try { event.completed(); } catch (e) { /* nichts */ }
   }
-
-  function withComposeType(fromAddr, fromName) {
-    if (item.getComposeTypeAsync) {
-      item.getComposeTypeAsync(function (r) {
-        apply(fromAddr, fromName, r.status === 'succeeded' && r.value ? r.value.composeType : 'newMail');
-      });
-    } else {
-      apply(fromAddr, fromName, 'newMail');
-    }
-  }
+  // Sicherung: Outlook darf nie hängen bleiben
+  if (typeof setTimeout === 'function') { setTimeout(function () { done('Zeitüberschreitung'); }, 10000); }
 
   try {
+    var mb = Office.context.mailbox;
+    item = mb.item;
+    var profile = mb.userProfile || {};
+
+    var apply = function (fromAddr, fromName, composeType) {
+      try {
+        var variant = (composeType === 'reply' || composeType === 'forward') ? 'antwort' : 'neu';
+        var addr = fromAddr || profile.emailAddress;
+        var name = (addr && addr.toLowerCase() === String(profile.emailAddress || '').toLowerCase())
+          ? profile.displayName : (fromName || profile.displayName);
+        var html = B53Sig.render(B53Sig.person(addr, name), variant, new Date());
+        item.body.setSignatureAsync(html, { coercionType: Office.CoercionType.Html }, function (r) {
+          if (r && r.status === 'failed') { done('Signatur nicht gesetzt (' + (r.error && r.error.message) + ')'); return; }
+          // Outlooks eigene Signatur abschalten, sonst stehen zwei untereinander
+          if (item.disableClientSignatureAsync) {
+            item.disableClientSignatureAsync(function () { done(); });
+          } else {
+            done();
+          }
+        });
+      } catch (e) { done(e && e.message ? e.message : String(e)); }
+    };
+
+    var withComposeType = function (fromAddr, fromName) {
+      if (item.getComposeTypeAsync) {
+        item.getComposeTypeAsync(function (r) {
+          apply(fromAddr, fromName, r && r.status === 'succeeded' && r.value ? r.value.composeType : 'newMail');
+        });
+      } else {
+        apply(fromAddr, fromName, 'newMail');
+      }
+    };
+
     if (item.from && item.from.getAsync) {
       item.from.getAsync(function (r) {
-        var v = r.status === 'succeeded' ? r.value : null;
+        var v = r && r.status === 'succeeded' ? r.value : null;
         withComposeType(v && v.emailAddress, v && v.displayName);
       });
     } else {
       withComposeType(null, null);
     }
   } catch (e) {
-    b53Done(event);
+    done(e && e.message ? e.message : String(e));
   }
 }
 
@@ -395,8 +424,12 @@ function onNewMessageComposeHandler(event) { b53Insert(event); }
 function onMessageFromChangedHandler(event) { b53Insert(event); }
 function insertSignature(event) { b53Insert(event); }
 
-if (typeof Office !== 'undefined' && Office.actions && Office.actions.associate) {
-  Office.actions.associate('onNewMessageComposeHandler', onNewMessageComposeHandler);
-  Office.actions.associate('onMessageFromChangedHandler', onMessageFromChangedHandler);
-  Office.actions.associate('insertSignature', insertSignature);
+if (typeof Office !== 'undefined') {
+  // Wie in Microsofts Vorlagen: Office.js in der Funktionsdatei fertig initialisieren
+  if (Office.onReady) { Office.onReady(function () {}); }
+  if (Office.actions && Office.actions.associate) {
+    Office.actions.associate('onNewMessageComposeHandler', onNewMessageComposeHandler);
+    Office.actions.associate('onMessageFromChangedHandler', onMessageFromChangedHandler);
+    Office.actions.associate('insertSignature', insertSignature);
+  }
 }
