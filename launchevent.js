@@ -250,8 +250,10 @@ function b53Insert(event) {
 
 function onNewMessageComposeHandler(event) { b53Insert(event); }
 function onMessageFromChangedHandler(event) { b53Insert(event); }
+function insertSignature(event) { b53Insert(event); }
 
 if (typeof Office !== 'undefined' && Office.actions && Office.actions.associate) {
   Office.actions.associate('onNewMessageComposeHandler', onNewMessageComposeHandler);
   Office.actions.associate('onMessageFromChangedHandler', onMessageFromChangedHandler);
+  Office.actions.associate('insertSignature', insertSignature);
 }

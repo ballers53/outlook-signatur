@@ -34,7 +34,7 @@
   </FormSettings>
   <Permissions>ReadWriteItem</Permissions>
   <Rule xsi:type="RuleCollection" Mode="Or">
-    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
   </Rule>
   <DisableEntityHighlighting>false</DisableEntityHighlighting>
 
@@ -56,6 +56,29 @@
 
           <DesktopFormFactor>
             <FunctionFile resid="Commands.Url"/>
+            <!-- Knopf im Verfassen-Fenster: Signatur von Hand neu einfügen -->
+            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="b53ComposeGroup">
+                  <Label resid="GroupLabel"/>
+                  <Control xsi:type="Button" id="b53InsertSignature">
+                    <Label resid="InsertButton.Label"/>
+                    <Supertip>
+                      <Title resid="InsertButton.Label"/>
+                      <Description resid="InsertButton.Tooltip"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16x16"/>
+                      <bt:Image size="32" resid="Icon.32x32"/>
+                      <bt:Image size="80" resid="Icon.80x80"/>
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>insertSignature</FunctionName>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
             <ExtensionPoint xsi:type="LaunchEvent">
               <LaunchEvents>
                 <LaunchEvent Type="OnNewMessageCompose" FunctionName="onNewMessageComposeHandler"/>
@@ -87,6 +110,13 @@
           <bt:Url id="WebViewRuntime.Url" DefaultValue="https://ballers53.github.io/outlook-signatur/commands.html"/>
           <bt:Url id="JSRuntime.Url" DefaultValue="https://ballers53.github.io/outlook-signatur/launchevent.js"/>
         </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="GroupLabel" DefaultValue="BALLERS53"/>
+          <bt:String id="InsertButton.Label" DefaultValue="Signatur einfügen"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="InsertButton.Tooltip" DefaultValue="Setzt die aktuelle BALLERS53-Signatur in diese E-Mail ein."/>
+        </bt:LongStrings>
       </Resources>
     </VersionOverrides>
   </VersionOverrides>
