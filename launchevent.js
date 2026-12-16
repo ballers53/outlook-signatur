@@ -167,7 +167,7 @@ var B53SIG_DATA = {
     },
     "felix@ballers53.com": {
       "name": "Felix Stenzenberger",
-      "titel": "Werkstudent · Assistenz der Geschäftsführung",
+      "titel": "Junior Business Development Manager",
       "telefon": "+49 228 97168653"
     },
     "alberto@ballers53.com": {
